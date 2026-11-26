@@ -3,9 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import backicon from '../../../public/icons/back.png'
-import bag from "../../../public/icons/bag.png"
-import calendar from "../../../public/icons/calendar.png"
+import backicon from "../../../public/icons/back.png";
+import bag from "../../../public/icons/bag.png";
+import calendar from "../../../public/icons/calendar.png";
 import { MobileNav } from "../../components/MobileNav";
 
 interface SectionItem {
@@ -35,7 +35,8 @@ export default function SwapXNextCaseStudy() {
       const docHeight =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
-      const progress = docHeight > 0 ? Math.round((scrollTop / docHeight) * 100) : 0;
+      const progress =
+        docHeight > 0 ? Math.round((scrollTop / docHeight) * 100) : 0;
       setScrollPercent(Math.min(100, Math.max(0, progress)));
 
       // Determine active section
@@ -97,7 +98,7 @@ export default function SwapXNextCaseStudy() {
           {scrollPercent}%
         </span>
         <div className="flex flex-col items-center gap-1.5">
-          {SECTIONS.map((sec, idx) => {
+          {SECTIONS.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
               <button
@@ -108,10 +109,11 @@ export default function SwapXNextCaseStudy() {
                 className="group relative flex items-center justify-center p-0.5 cursor-pointer"
               >
                 <span
-                  className={`block w-4 h-[1.5px] rounded-full transition-all duration-200 ${isActive
-                    ? "bg-neutral-900 w-5"
-                    : "bg-neutral-300 group-hover:bg-neutral-500"
-                    }`}
+                  className={`block w-4 h-[1.5px] rounded-full transition-all duration-200 ${
+                    isActive
+                      ? "bg-neutral-900 w-5"
+                      : "bg-neutral-300 group-hover:bg-neutral-500"
+                  }`}
                 />
                 {/* Tooltip on hover */}
                 <span className="absolute right-6 px-2 py-0.5 rounded bg-neutral-900 text-white text-[11px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-sm">
@@ -141,7 +143,6 @@ export default function SwapXNextCaseStudy() {
 
       {/* Main Content Container */}
       <main className="w-full mx-auto px-6 sm:px-12 lg:px-20 pt-20 sm:pt-24 pb-24">
-
         {/* Project Header Title & Metadata */}
         <div className="pb-10 sm:pb-12">
           <h1 className="text-[28px] sm:text-[48px] md:text-[56px] font-bold text-neutral-950 tracking-tight leading-tight font-rounded">
@@ -191,11 +192,12 @@ export default function SwapXNextCaseStudy() {
             <p className="mt-4 text-[15px] sm:text-[16px] text-[#5C5C5C] leading-relaxed font-normal">
               SwapXnext is a simple crypto-to-Naira platform designed to make
               selling Bitcoin feel straightforward. Instead of navigating the
-              complexity of traditional crypto exchanges, users can convert their
-              BTC, receive Naira directly into their bank account, and keep track
-              of their transactions from one simple experience. The goal was
-              simple: take the complexity out of converting crypto and make the
-              process feel as familiar as sending money through a banking app.
+              complexity of traditional crypto exchanges, users can convert
+              their BTC, receive Naira directly into their bank account, and
+              keep track of their transactions from one simple experience. The
+              goal was simple: take the complexity out of converting crypto and
+              make the process feel as familiar as sending money through a
+              banking app.
             </p>
 
             {/* Overview Hero Mockup Banner */}
@@ -242,11 +244,11 @@ export default function SwapXNextCaseStudy() {
               For many users, converting cryptocurrency into Naira can involve
               multiple steps, unfamiliar terminology, complicated exchange
               interfaces, and uncertainty around rates and transaction status.
-              Users shouldn’t need to understand how an exchange works just to sell
-              their Bitcoin. The challenge was to create an experience where users
-              could quickly understand what their crypto is worth, how much Naira
-              they’ll receive, where the money is going, and whether the
-              transaction was successful.
+              Users shouldn’t need to understand how an exchange works just to
+              sell their Bitcoin. The challenge was to create an experience
+              where users could quickly understand what their crypto is worth,
+              how much Naira they’ll receive, where the money is going, and
+              whether the transaction was successful.
             </p>
           </div>
         </section>
@@ -279,13 +281,13 @@ export default function SwapXNextCaseStudy() {
                 We designed SwapXnext around one core action: convert crypto and
                 receive Naira. The experience removes unnecessary complexity and
                 puts the most important information upfront, the asset being
-                converted, the current rate, the amount the user will receive, and
-                their destination bank account. Rather than making users navigate
-                through a traditional trading interface, the conversion flow guides
-                them through a clear sequence from selecting an asset to receiving
-                their Naira. The result is a crypto experience that feels familiar,
-                transparent, and easy to navigate, even for users who aren’t
-                experienced crypto traders.
+                converted, the current rate, the amount the user will receive,
+                and their destination bank account. Rather than making users
+                navigate through a traditional trading interface, the conversion
+                flow guides them through a clear sequence from selecting an
+                asset to receiving their Naira. The result is a crypto
+                experience that feels familiar, transparent, and easy to
+                navigate, even for users who aren’t experienced crypto traders.
               </p>
 
               <div
@@ -310,10 +312,21 @@ export default function SwapXNextCaseStudy() {
                 User Onboarding & KYC
               </h2>
 
-              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">Building Trust Before the First Transaction</h3>
+              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">
+                Building Trust Before the First Transaction
+              </h3>
 
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                Because users are dealing with financial assets, verification needed to be simple without compromising the trust and security expected from a financial product. We designed a guided KYC experience that walks users through the required verification steps with clear instructions and feedback at each stage. The flow keeps users informed about their progress and makes it clear what information is required before they can start converting their assets. The goal was to make compliance feel like a natural part of onboarding rather than a frustrating barrier.
+                Because users are dealing with financial assets, verification
+                needed to be simple without compromising the trust and security
+                expected from a financial product. We designed a guided KYC
+                experience that walks users through the required verification
+                steps with clear instructions and feedback at each stage. The
+                flow keeps users informed about their progress and makes it
+                clear what information is required before they can start
+                converting their assets. The goal was to make compliance feel
+                like a natural part of onboarding rather than a frustrating
+                barrier.
               </p>
 
               <div
@@ -380,17 +393,24 @@ export default function SwapXNextCaseStudy() {
                 Convert Assets
               </h2>
 
-              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">Turning Bitcoin Into Naira in Just a Few Steps</h3>
+              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">
+                Turning Bitcoin Into Naira in Just a Few Steps
+              </h3>
 
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                The conversion experience is at the heart of SwapXnext.
-                Users can select the crypto asset they want to sell, enter the amount, and immediately see the corresponding Naira value based on the current rate.
-                Before confirming, the experience clearly presents the transaction details so users know exactly what they're about to receive.
-                We focused on reducing uncertainty around one of the most important questions when selling crypto:
+                The conversion experience is at the heart of SwapXnext. Users
+                can select the crypto asset they want to sell, enter the amount,
+                and immediately see the corresponding Naira value based on the
+                current rate. Before confirming, the experience clearly presents
+                the transaction details so users know exactly what they&apos;re
+                about to receive. We focused on reducing uncertainty around one
+                of the most important questions when selling crypto:
                 <br />
-                "How much will I actually get?"
+                &quot;How much will I actually get?&quot;
                 <br />
-                Clear amounts, rates, validation states, and confirmation screens help users feel confident before completing the transaction.
+                Clear amounts, rates, validation states, and confirmation
+                screens help users feel confident before completing the
+                transaction.
               </p>
 
               <div
@@ -420,10 +440,7 @@ export default function SwapXNextCaseStudy() {
                   className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
                 />
               </div>
-
-
             </div>
-
 
             <div className="border-t border-dashed border-neutral-300 w-full" />
 
@@ -432,12 +449,20 @@ export default function SwapXNextCaseStudy() {
                 Favorite Coins & Notifications
               </h2>
 
-              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">Staying Updated Without Constantly Checking the App</h3>
+              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">
+                Staying Updated Without Constantly Checking the App
+              </h3>
 
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                Not every user wants to sell immediately. We introduced a favorite coin experience that allows users to keep track of the assets they're most interested in and receive notifications when there are relevant rate movements
+                Not every user wants to sell immediately. We introduced a
+                favorite coin experience that allows users to keep track of the
+                assets they&apos;re most interested in and receive notifications
+                when there are relevant rate movements
                 <br />
-                Instead of constantly opening the app to check prices, users can stay informed and return when the timing feels right. This turns SwapXnext from a simple conversion tool into a more useful part of the user's crypto routine.
+                Instead of constantly opening the app to check prices, users can
+                stay informed and return when the timing feels right. This turns
+                SwapXnext from a simple conversion tool into a more useful part
+                of the user&apos;s crypto routine.
               </p>
 
               <div
@@ -462,16 +487,27 @@ export default function SwapXNextCaseStudy() {
                 Transaction History
               </h2>
 
-              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">Making Every Transaction Easy to Track</h3>
+              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">
+                Making Every Transaction Easy to Track
+              </h3>
 
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                Financial transactions need to feel traceable. We designed a dedicated transaction history experience where users can quickly see their previous conversions and understand the status of each transaction.
+                Financial transactions need to feel traceable. We designed a
+                dedicated transaction history experience where users can quickly
+                see their previous conversions and understand the status of each
+                transaction.
                 <br />
-                Each record provides the important details users need to reference later, creating transparency and reducing uncertainty after a transaction has been completed. Whether a transaction is successful, pending, or requires attention, the experience keeps users informed.
+                Each record provides the important details users need to
+                reference later, creating transparency and reducing uncertainty
+                after a transaction has been completed. Whether a transaction is
+                successful, pending, or requires attention, the experience keeps
+                users informed.
               </p>
 
               <div
-                onClick={() => setLightboxImage("/projects/swapxnext/img10.png")}
+                onClick={() =>
+                  setLightboxImage("/projects/swapxnext/img10.png")
+                }
                 className="mt-6 sm:mt-10 w-full rounded-2xl sm:rounded-3xl overflow-hidden flex items-center justify-center cursor-zoom-in transition-all duration-300 group"
               >
                 <Image
@@ -492,32 +528,62 @@ export default function SwapXNextCaseStudy() {
                 Other Screens
               </h2>
 
-              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">Designing the Details That Complete the Experience</h3>
+              <h3 className="text-black text-[15px] sm:text-[20px] font-medium mt-2 sm:mt-4">
+                Designing the Details That Complete the Experience
+              </h3>
 
-
-              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">Notifications</h5>
+              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">
+                Notifications
+              </h5>
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                Notifications keep users informed about important account activity, transaction updates, rate movements, and other relevant events. Rather than overwhelming users with alerts, the experience prioritizes information that can help them make decisions or take action.
+                Notifications keep users informed about important account
+                activity, transaction updates, rate movements, and other
+                relevant events. Rather than overwhelming users with alerts, the
+                experience prioritizes information that can help them make
+                decisions or take action.
               </p>
 
-              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">Profile & Tiers</h5>
+              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">
+                Profile & Tiers
+              </h5>
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                The profile and settings area gives users control over their account information, security preferences, notifications, and other personal settings. The screens were structured to make account management straightforward without taking attention away from the core product.
+                The profile and settings area gives users control over their
+                account information, security preferences, notifications, and
+                other personal settings. The screens were structured to make
+                account management straightforward without taking attention away
+                from the core product.
               </p>
 
-              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">Security & Verification States</h5>
+              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">
+                Security & Verification States
+              </h5>
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                We also designed supporting states for authentication, KYC, verification, errors, pending transactions, and successful actions. These moments may only appear for a few seconds, but they play an important role in making financial interactions feel safe and predictable.
+                We also designed supporting states for authentication, KYC,
+                verification, errors, pending transactions, and successful
+                actions. These moments may only appear for a few seconds, but
+                they play an important role in making financial interactions
+                feel safe and predictable.
               </p>
 
-              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">Empty, Loading & Error States</h5>
+              <h5 className="text-black font-medium text-[14px] sm:text-[16px] mt-4">
+                Empty, Loading & Error States
+              </h5>
               <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-                Every major flow was designed beyond the ideal scenario. Empty states help users understand what to do when they have no transaction history or haven't added an asset yet. Loading states provide feedback while information is being processed, while error states explain what went wrong and what the user can do next.
-                Together, these supporting screens helped create a more complete experience, one that doesn't just work when everything goes perfectly, but guides users through the moments in between.
+                Every major flow was designed beyond the ideal scenario. Empty
+                states help users understand what to do when they have no
+                transaction history or haven&apos;t added an asset yet. Loading
+                states provide feedback while information is being processed,
+                while error states explain what went wrong and what the user can
+                do next. Together, these supporting screens helped create a more
+                complete experience, one that doesn&apos;t just work when
+                everything goes perfectly, but guides users through the moments
+                in between.
               </p>
 
               <div
-                onClick={() => setLightboxImage("/projects/swapxnext/img11.png")}
+                onClick={() =>
+                  setLightboxImage("/projects/swapxnext/img11.png")
+                }
                 className="mt-6 sm:mt-10 w-full rounded-2xl sm:rounded-3xl overflow-hidden flex items-center justify-center cursor-zoom-in transition-all duration-300 group"
               >
                 <Image
@@ -558,14 +624,11 @@ export default function SwapXNextCaseStudy() {
                 className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
               />
             </div>
-
           </div>
-
-
-        </section >
+        </section>
 
         {/* Dashed Divider */}
-        < div className="border-t border-dashed border-neutral-300 w-full" />
+        <div className="border-t border-dashed border-neutral-300 w-full" />
 
         {/* ------------------------------------------------------------------ */}
         {/* SECTION 4: CONVERT ASSETS */}
@@ -588,20 +651,24 @@ export default function SwapXNextCaseStudy() {
             </h2>
 
             <p className="mt-4 space-y-3.5 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-              SwapXnext turned a traditionally complex crypto conversion process into a focused, easy-to-understand experience. Users can now:
-              Convert: Sell their crypto without navigating a traditional exchange.
+              SwapXnext turned a traditionally complex crypto conversion process
+              into a focused, easy-to-understand experience. Users can now:
+              Convert: Sell their crypto without navigating a traditional
+              exchange.
               <br />
-              Understand:  See rates and Naira equivalents before confirming.
+              Understand: See rates and Naira equivalents before confirming.
               <br />
               Receive: Send converted funds directly to their bank account.
               <br />
               Track: Review previous transactions and their statuses.
               <br />
-              Stay informed: Follow favourite assets and receive relevant rate notifications.
+              Stay informed: Follow favourite assets and receive relevant rate
+              notifications.
               <br />
-              The product makes crypto more approachable by focusing on the user's actual goal rather than exposing them to unnecessary complexity.
+              The product makes crypto more approachable by focusing on the
+              user&apos;s actual goal rather than exposing them to unnecessary
+              complexity.
             </p>
-
           </div>
         </section>
 
@@ -626,20 +693,25 @@ export default function SwapXNextCaseStudy() {
             </h2>
 
             <p className="mt-4 space-y-3.5 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed font-normal">
-              Working on SwapXnext reinforced an important lesson: financial products don't become easier because you show users more information. They become easier when you show them the right information at the right time.
-              Crypto already comes with unfamiliar concepts, fluctuating values, and a natural layer of uncertainty. As a designer, my job was not to hide that complexity, but to translate it into an experience users could understand and trust.
+              Working on SwapXnext reinforced an important lesson: financial
+              products don&apos;t become easier because you show users more
+              information. They become easier when you show them the right
+              information at the right time. Crypto already comes with
+              unfamiliar concepts, fluctuating values, and a natural layer of
+              uncertainty. As a designer, my job was not to hide that
+              complexity, but to translate it into an experience users could
+              understand and trust.
               <br />
               Every screen had to answer a simple question:
               <br />
-              "What does the user need to know or do next?"
+              &quot;What does the user need to know or do next?&quot;
               <br />
-              That mindset helped shape a product that feels less like a crypto exchange and more like a straightforward financial utility.
+              That mindset helped shape a product that feels less like a crypto
+              exchange and more like a straightforward financial utility.
             </p>
-
           </div>
         </section>
-
-      </main >
+      </main>
 
       {/* ------------------------------------------------------------------ */}
       {/* BOTTOM CTA SECTION */}
@@ -650,7 +722,8 @@ export default function SwapXNextCaseStudy() {
           <div
             className="inline-flex items-center gap-[5.08px] px-3 py-1 rounded-full border border-[#299B75]/30 text-[#299B75] text-[13px] sm:text-[14px] font-medium tracking-wide shadow-2xs"
             style={{
-              background: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 100%), #F2FFFF",
+              background:
+                "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 100%), #F2FFFF",
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#299B75] shrink-0" />
@@ -658,7 +731,7 @@ export default function SwapXNextCaseStudy() {
           </div>
 
           {/* Heading */}
-          <h2 className="mt-5 text-[22px] sm:text-[32px] md:text-[40px] font-normal text-black tracking-tight leading-[1.25] max-w-2xl font-rounded">
+          <h2 className="mt-5 text-[22px] sm:text-[32px] md:text-[40px] font-normal text-black tracking-tight leading-tight max-w-2xl font-rounded">
             Always searching for new problems,
             <br />
             fun teams and great ideas.
@@ -688,7 +761,7 @@ export default function SwapXNextCaseStudy() {
                 />
               </div>
 
-              <span className="text-[18px] font-[500] font-rounded text-neutral-900 tracking-tight whitespace-nowrap">
+              <span className="text-[18px] font-medium font-rounded text-neutral-900 tracking-tight whitespace-nowrap">
                 oluwatobiomosewa@gmail.com
               </span>
             </a>
@@ -749,8 +822,11 @@ export default function SwapXNextCaseStudy() {
             <button
               onClick={handleCopyEmail}
               aria-label="Copy email address"
-              className={`inline-flex items-center gap-2 px-4 py-1 rounded-[40px] border-2 bg-white text-black text-[20px] sm:text-[24px] font-medium hover:bg-neutral-50 active:scale-95 transition-all shadow-2xs cursor-pointer shrink-0 ${copiedEmail ? "border-emerald-600 text-emerald-700" : "border-black"
-                }`}
+              className={`inline-flex items-center gap-2 px-4 py-1 rounded-[40px] border-2 bg-white text-black text-[20px] sm:text-[24px] font-medium hover:bg-neutral-50 active:scale-95 transition-all shadow-2xs cursor-pointer shrink-0 ${
+                copiedEmail
+                  ? "border-emerald-600 text-emerald-700"
+                  : "border-black"
+              }`}
             >
               {copiedEmail ? (
                 <>
@@ -812,54 +888,52 @@ export default function SwapXNextCaseStudy() {
       {/* ------------------------------------------------------------------ */}
       {/* LIGHTBOX MODAL */}
       {/* ------------------------------------------------------------------ */}
-      {
-        lightboxImage && (
-          <div
-            role="dialog"
-            aria-modal="true"
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+        >
+          {/* Close button */}
+          <button
             onClick={() => setLightboxImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+            aria-label="Close modal"
+            className="absolute top-5 right-5 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
           >
-            {/* Close button */}
-            <button
-              onClick={() => setLightboxImage(null)}
-              aria-label="Close modal"
-              className="absolute top-5 right-5 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
 
-            {/* Modal Image */}
-            <div
-              className="relative max-w-5xl max-h-[88vh] w-full h-full flex items-center justify-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="relative w-full h-full flex items-center justify-center">
-                <Image
-                  src={lightboxImage}
-                  alt="Case study mockup enlarged"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
+          {/* Modal Image */}
+          <div
+            className="relative max-w-5xl max-h-[88vh] w-full h-full flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative w-full h-full flex items-center justify-center">
+              <Image
+                src={lightboxImage}
+                alt="Case study mockup enlarged"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
           </div>
-        )
-      }
+        </div>
+      )}
       <MobileNav />
-    </div >
+    </div>
   );
 }

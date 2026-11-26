@@ -208,8 +208,9 @@ export default function Home() {
     <>
       <PageLoader onComplete={() => setIsRevealed(true)} />
       <div
-        className={`min-h-screen md:h-screen w-full bg-white text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white flex flex-col md:flex-row overflow-x-hidden md:overflow-hidden transition-transform duration-700 ease-out ${isRevealed ? "scale-100" : "scale-[0.99]"
-          }`}
+        className={`min-h-screen md:h-screen w-full bg-white text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white flex flex-col md:flex-row overflow-x-hidden md:overflow-hidden transition-transform duration-700 ease-out ${
+          isRevealed ? "scale-100" : "scale-[0.99]"
+        }`}
       >
         {/* Left Sidebar: Fixed Width of 306px and fixed on screen */}
         <Sidebar />
@@ -270,24 +271,25 @@ export default function Home() {
             {/* Bio Paragraphs */}
             <div className="space-y-3 text-[14px] text-black font-light font-rounded">
               <p>
-                I’m Oluwafemi, a
-                {"  "} <strong className="font-semibold text-neutral-900">
+                I’m Oluwafemi, a{"  "}{" "}
+                <strong className="font-semibold text-neutral-900">
                   Product Designer
                 </strong>{" "}
-                who combines research, systems thinking, and AI-powered workflows
-                to design intelligent digital products that feel effortless to
-                use. I partner with founders and cross-functional teams to turn
-                complex ideas into intuitive experiences, rapidly prototype
-                solutions, and ship products that create real value for users.
+                who combines research, systems thinking, and AI-powered
+                workflows to design intelligent digital products that feel
+                effortless to use. I partner with founders and cross-functional
+                teams to turn complex ideas into intuitive experiences, rapidly
+                prototype solutions, and ship products that create real value
+                for users.
               </p>
               <p>
                 My work spans AI products, SaaS, fintech, wellness, and
-                e-commerce, where I focus on designing human-centered experiences
-                that make AI useful, trustworthy, and scalable. Whether it’s
-                crafting AI interactions, building design systems, or accelerating
-                product development with AI and code, my goal is always the same:
-                create products that solve meaningful problems and drive lasting
-                impact.
+                e-commerce, where I focus on designing human-centered
+                experiences that make AI useful, trustworthy, and scalable.
+                Whether it’s crafting AI interactions, building design systems,
+                or accelerating product development with AI and code, my goal is
+                always the same: create products that solve meaningful problems
+                and drive lasting impact.
               </p>
             </div>
 
@@ -356,24 +358,27 @@ export default function Home() {
                 <h3 className="text-[18px] font-semibold text-black font-ui-display">
                   Design Explorations
                 </h3>
-                <Link href={'/projects'} className="text-[12px] text-[#5C5C5C] hover:text-neutral-900 border-b border-dotted underline-offset-4 transition cursor-pointer">
+                <Link
+                  href={"/projects"}
+                  className="text-[12px] text-[#5C5C5C] hover:text-neutral-900 border-b border-dotted underline-offset-4 transition cursor-pointer"
+                >
                   View all Projects
                 </Link>
               </div>
 
               {/* 5-Column Project Grid filling remaining page width */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-3.5">
                 {projects.map((proj, idx) => (
                   <div
                     key={proj.id}
-                    className="group relative aspect-square rounded-xl overflow-hidden border border-neutral-200/70 bg-[#F9FAFB]  transition-all duration-200 flex items-center justify-center p-0.5"
+                    className="group relative aspect-square rounded-[3px] overflow-hidden border border-[#F2F1F180]  transition-all duration-200 flex items-center justify-center p-0.5"
                   >
                     <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-white">
                       <Image
                         src={proj.image}
                         alt={proj.title || ""}
                         fill
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
                         className="object-cover"
                         loading={idx < 4 ? "eager" : "lazy"}
                       />
