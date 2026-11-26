@@ -10,6 +10,7 @@ import {
   LinkedInIcon,
 } from "../components/Icons";
 import { MobileNav } from "../components/MobileNav";
+import { WorkspaceMess } from "../components/WorkspaceMess";
 
 interface SliderImage {
   src: string;
@@ -508,6 +509,13 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
+
+      {/* Mess with my workspace Section */}
+      <section className="w-full border-t border-neutral-100 py-14 sm:py-20 bg-white">
+        <div className="w-full max-w-350 mx-auto px-6 sm:px-12 lg:px-20">
+          <WorkspaceMess />
+        </div>
+      </section>
 
       {/* Bottom CTA Section */}
       <section className="w-full bg-[#F8F8F8] border-t border-neutral-100">

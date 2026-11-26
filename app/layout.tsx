@@ -10,11 +10,12 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_URL}`
         : "https://www.oluwafemi.work")
   ),
-  title: "Hey, Femi's here! | Oluwatobi Oluwafemi — Product Designer",
+  title: "Oluwafemi — Product Designer & Design Engineer",
   description:
-    "From idea to shipped, without the mess. Oluwafemi is a Product Designer combining research, systems thinking, and AI-powered workflows to design intelligent digital products.",
+    "Product designer who ships. Interfaces designed with intent and brought to life in code.",
   keywords: [
     "Product Designer",
+    "Design Engineer",
     "UI/UX Designer",
     "Design Systems",
     "AI Products",
@@ -23,18 +24,18 @@ export const metadata: Metadata = {
     "Oluwatobi Oluwafemi",
   ],
   openGraph: {
-    title: "Hey, Femi's here! | Oluwatobi Oluwafemi — Product Designer",
+    title: "Oluwafemi — Product Designer & Design Engineer",
     description:
-      "From idea to shipped, without the mess. Oluwafemi is a Product Designer combining research, systems thinking, and AI-powered workflows to design intelligent digital products.",
+      "Product designer who ships. Interfaces designed with intent and brought to life in code.",
     url: "https://www.oluwafemi.work",
     siteName: "Oluwatobi Oluwafemi Portfolio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hey, Femi's here! | Oluwatobi Oluwafemi — Product Designer",
+    title: "Oluwafemi — Product Designer & Design Engineer",
     description:
-      "From idea to shipped, without the mess. Oluwafemi is a Product Designer combining research, systems thinking, and AI-powered workflows to design intelligent digital products.",
+      "Product designer who ships. Interfaces designed with intent and brought to life in code.",
   },
 };
 
@@ -53,7 +54,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Birthstone&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Birthstone&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
