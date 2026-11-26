@@ -363,7 +363,7 @@ export default function Home() {
 
               {/* 5-Column Project Grid filling remaining page width */}
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-3.5">
-                {projects.map((proj) => (
+                {projects.map((proj, idx) => (
                   <div
                     key={proj.id}
                     className="group relative aspect-square rounded-xl overflow-hidden border border-neutral-200/70 bg-[#F9FAFB]  transition-all duration-200 flex items-center justify-center p-0.5"
@@ -375,6 +375,7 @@ export default function Home() {
                         fill
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                         className="object-cover"
+                        loading={idx < 4 ? "eager" : "lazy"}
                       />
                     </div>
 

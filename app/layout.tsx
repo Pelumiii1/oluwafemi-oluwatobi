@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "https://www.oluwafemi.work")
+  ),
   title: "Hey, Femi's here! | Oluwatobi Oluwafemi — Product Designer",
   description:
     "From idea to shipped, without the mess. Oluwafemi is a Product Designer combining research, systems thinking, and AI-powered workflows to design intelligent digital products.",
@@ -14,6 +22,20 @@ export const metadata: Metadata = {
     "Oluwafemi",
     "Oluwatobi Oluwafemi",
   ],
+  openGraph: {
+    title: "Hey, Femi's here! | Oluwatobi Oluwafemi — Product Designer",
+    description:
+      "From idea to shipped, without the mess. Oluwafemi is a Product Designer combining research, systems thinking, and AI-powered workflows to design intelligent digital products.",
+    url: "https://www.oluwafemi.work",
+    siteName: "Oluwatobi Oluwafemi Portfolio",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hey, Femi's here! | Oluwatobi Oluwafemi — Product Designer",
+    description:
+      "From idea to shipped, without the mess. Oluwafemi is a Product Designer combining research, systems thinking, and AI-powered workflows to design intelligent digital products.",
+  },
 };
 
 export default function RootLayout({
