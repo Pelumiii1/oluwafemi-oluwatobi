@@ -1,31 +1,61 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PageLoader } from "./PageLoader";
 
 export function PageTransitions({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const previousPathname = useRef(pathname);
-  const [transitionPath, setTransitionPath] = useState(
-    () => (pathname === "/" ? null : pathname)
-  );
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [outgoingPage, setOutgoingPage] = useState<{
+    id: number;
+    html: string;
+  } | null>(null);
+  const transitionId = useRef(0);
 
   useEffect(() => {
-    if (previousPathname.current === pathname) return;
+    const handleClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
 
-    previousPathname.current = pathname;
-    setTransitionPath(pathname);
-  }, [pathname]);
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const link = target.closest("a");
+      if (!link || link.target === "_blank") return;
+
+      const destination = new URL(link.href, window.location.href);
+      if (
+        destination.origin !== window.location.origin ||
+        destination.pathname !== "/projects" ||
+        window.location.pathname === "/projects"
+      ) return;
+
+      const html = contentRef.current?.innerHTML;
+      if (html) {
+        setOutgoingPage({ id: ++transitionId.current, html });
+      }
+    };
+
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
+  }, []);
 
   return (
     <>
-      {children}
-      {transitionPath && (
+      <div ref={contentRef}>{children}</div>
+      {outgoingPage && (
         <PageLoader
-          key={transitionPath}
+          key={outgoingPage.id}
           mode="transition"
-          onComplete={() => setTransitionPath(null)}
+          frontPageHtml={outgoingPage.html}
+          onComplete={() => setOutgoingPage(null)}
         />
       )}
     </>
