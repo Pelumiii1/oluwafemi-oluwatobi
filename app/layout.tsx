@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { PageTransitions } from "./components/PageTransitions";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -11,6 +12,11 @@ export const metadata: Metadata = {
         : "https://www.oluwafemi.work")
   ),
   title: "Oluwafemi — Product Designer & Design Engineer",
+  icons: {
+    icon: "/images/femi.png",
+    shortcut: "/images/femi.png",
+    apple: "/images/femi.png",
+  },
   description:
     "Product designer who ships. Interfaces designed with intent and brought to life in code.",
   keywords: [
@@ -59,7 +65,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
-        {children}
+        <PageTransitions>{children}</PageTransitions>
       </body>
     </html>
   );

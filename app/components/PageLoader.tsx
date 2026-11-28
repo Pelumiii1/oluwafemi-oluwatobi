@@ -11,12 +11,20 @@ export function hasLoaderPlayed(): boolean {
 
 interface PageLoaderProps {
   onComplete?: () => void;
+  mode?: "intro" | "transition";
 }
 
-export function PageLoader({ onComplete }: PageLoaderProps) {
-  const [alreadyPlayed] = useState(() => hasPlayedInitialLoader);
-  const [progress, setProgress] = useState(0);
-  const [foldProgress, setFoldProgress] = useState<number | null>(null);
+export function PageLoader({
+  onComplete,
+  mode = "intro",
+}: PageLoaderProps) {
+  const [alreadyPlayed] = useState(
+    () => mode === "intro" && hasPlayedInitialLoader
+  );
+  const [progress, setProgress] = useState(mode === "transition" ? 100 : 0);
+  const [foldProgress, setFoldProgress] = useState<number | null>(
+    mode === "transition" ? 0 : null
+  );
   const [isDone, setIsDone] = useState(false);
   const startTimeRef = useRef<number | null>(null);
   const foldStartRef = useRef<number | null>(null);
@@ -24,6 +32,7 @@ export function PageLoader({ onComplete }: PageLoaderProps) {
   // Phase 1: Writing and Progress Counter (0% to 100%)
   useEffect(() => {
     if (alreadyPlayed) return;
+    if (mode === "transition") return;
 
     const totalDuration = 2200;
     let animationFrameId: number;
@@ -53,7 +62,7 @@ export function PageLoader({ onComplete }: PageLoaderProps) {
     return () => {
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [alreadyPlayed]);
+  }, [alreadyPlayed, mode]);
 
   // Phase 2: Diagonal Page Fold from bottom-right corner to top-left corner
   useEffect(() => {
