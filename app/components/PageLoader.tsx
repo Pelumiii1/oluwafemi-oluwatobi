@@ -11,22 +11,12 @@ export function hasLoaderPlayed(): boolean {
 
 interface PageLoaderProps {
   onComplete?: () => void;
-  mode?: "intro" | "transition";
-  frontPageHtml?: string;
 }
 
-export function PageLoader({
-  onComplete,
-  mode = "intro",
-  frontPageHtml,
-}: PageLoaderProps) {
-  const [alreadyPlayed] = useState(
-    () => mode === "intro" && hasPlayedInitialLoader
-  );
-  const [progress, setProgress] = useState(mode === "transition" ? 100 : 0);
-  const [foldProgress, setFoldProgress] = useState<number | null>(
-    mode === "transition" ? 0 : null
-  );
+export function PageLoader({ onComplete }: PageLoaderProps) {
+  const [alreadyPlayed] = useState(() => hasPlayedInitialLoader);
+  const [progress, setProgress] = useState(0);
+  const [foldProgress, setFoldProgress] = useState<number | null>(null);
   const [isDone, setIsDone] = useState(false);
   const startTimeRef = useRef<number | null>(null);
   const foldStartRef = useRef<number | null>(null);
@@ -34,7 +24,6 @@ export function PageLoader({
   // Phase 1: Writing and Progress Counter (0% to 100%)
   useEffect(() => {
     if (alreadyPlayed) return;
-    if (mode === "transition") return;
 
     const totalDuration = 2200;
     let animationFrameId: number;
@@ -64,7 +53,7 @@ export function PageLoader({
     return () => {
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [alreadyPlayed, mode]);
+  }, [alreadyPlayed]);
 
   // Phase 2: Diagonal Page Fold from bottom-right corner to top-left corner
   useEffect(() => {
@@ -174,66 +163,53 @@ export function PageLoader({
           transition: "none",
         }}
       >
-        {mode === "transition" && frontPageHtml && (
-          <div
-            className="absolute inset-0 overflow-auto bg-white"
-            dangerouslySetInnerHTML={{ __html: frontPageHtml }}
-          />
-        )}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.035]"
+          style={{
+            backgroundImage: "url(/images/svgs.png)",
+            backgroundRepeat: "repeat",
+            backgroundSize: "320px auto",
+          }}
+        />
 
-        {mode === "intro" && (
+        <div className="relative z-10 flex flex-col items-center text-center px-4 -translate-y-2">
           <div
-            className="absolute inset-0 pointer-events-none opacity-[0.035]"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] overflow-hidden bg-neutral-100 border border-neutral-200/90 shadow-2xs mb-3.5 transition-all duration-700 ease-out"
             style={{
-              backgroundImage: "url(/images/svgs.png)",
-              backgroundRepeat: "repeat",
-              backgroundSize: "320px auto",
+              opacity: Math.min(1, progress / 15),
+              transform: `scale(${0.9 + Math.min(1, progress / 15) * 0.1})`,
             }}
-          />
-        )}
+          >
+            <Image
+              src="/images/femi.png"
+              alt="Oluwatobi Oluwafemi"
+              width={64}
+              height={64}
+              className="w-full h-full object-cover"
+              priority
+            />
+          </div>
 
-        {mode === "intro" && (
-          <div className="relative z-10 flex flex-col items-center text-center px-4 -translate-y-2">
+          <div className="relative inline-block mt-2 min-h-[44px] flex items-center justify-center">
             <div
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] overflow-hidden bg-neutral-100 border border-neutral-200/90 shadow-2xs mb-3.5 transition-all duration-700 ease-out"
+              className="relative overflow-hidden flex items-center justify-center px-2 py-1"
               style={{
-                opacity: Math.min(1, progress / 15),
-                transform: `scale(${0.9 + Math.min(1, progress / 15) * 0.1})`,
+                clipPath: `inset(0 ${Math.max(0, 100 - writeProgress)}% 0 0)`,
+                transition: "clip-path 50ms linear",
               }}
             >
-              <Image
-                src="/images/femi.png"
-                alt="Oluwatobi Oluwafemi"
-                width={64}
-                height={64}
-                className="w-full h-full object-cover"
-                priority
-              />
-            </div>
-
-            <div className="relative inline-block mt-2 min-h-[44px] flex items-center justify-center">
-              <div
-                className="relative overflow-hidden flex items-center justify-center px-2 py-1"
-                style={{
-                  clipPath: `inset(0 ${Math.max(0, 100 - writeProgress)}% 0 0)`,
-                  transition: "clip-path 50ms linear",
-                }}
-              >
-                <span className="font-signature text-[30px] sm:text-[36px] text-[#111827] whitespace-nowrap tracking-normal leading-none select-none">
-                  Oluwatobi Oluwafemi
-                </span>
-              </div>
+              <span className="font-signature text-[30px] sm:text-[36px] text-[#111827] whitespace-nowrap tracking-normal leading-none select-none">
+                Oluwatobi Oluwafemi
+              </span>
             </div>
           </div>
-        )}
+        </div>
 
-        {mode === "intro" && (
-          <div className="absolute bottom-10 sm:bottom-12 left-1/2 -translate-x-1/2 text-center select-none z-10">
-            <span className="text-[13px] sm:text-[14px] font-medium text-neutral-900 font-sans tracking-tight">
-              {progress}%
-            </span>
-          </div>
-        )}
+        <div className="absolute bottom-10 sm:bottom-12 left-1/2 -translate-x-1/2 text-center select-none z-10">
+          <span className="text-[13px] sm:text-[14px] font-medium text-neutral-900 font-sans tracking-tight">
+            {progress}%
+          </span>
+        </div>
       </div>
 
       {/* FOLDED FLAP (The paper underside curling back from bottom-right towards top-left) */}

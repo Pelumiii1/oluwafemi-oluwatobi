@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { PageTransitions } from "./components/PageTransitions";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -65,7 +64,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
-        <PageTransitions>{children}</PageTransitions>
+        {children}
       </body>
     </html>
   );
