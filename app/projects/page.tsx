@@ -15,7 +15,10 @@ interface ProjectItem {
   image: string;
   description: string;
   liveUrl: string | null;
-  hasDownloads?: boolean;
+  downloads?: {
+    appStore?: string;
+    googlePlay?: string;
+  };
   caseStudyUrl: string | null;
 }
 
@@ -40,7 +43,6 @@ const ALL_PROJECTS: ProjectItem[] = [
     description:
       "Designed Excelmind: a school management platform that makes running a school feel effortless. Schools can simplify admissions, automate student records, keep parents engaged, and manage everything from one dashboard, giving administrators more time to focus on teaching and growth.",
     liveUrl: "https://excelmind.org",
-    hasDownloads: true,
     caseStudyUrl: null,
   },
   {
@@ -51,8 +53,10 @@ const ALL_PROJECTS: ProjectItem[] = [
     image: "/images/project/motobites.png",
     description:
       "Designed MotoBites’ v1.0: a fast, affordable food delivery platform that makes getting your favorite meals feel effortless. Users can discover what they love, order in a few taps, and have hot, fresh meals delivered in minutes.",
-    liveUrl: "https://motobites.app",
-    hasDownloads: true,
+    liveUrl: "https://www.motobitesnig.com/",
+    downloads: {
+      appStore: "https://apps.apple.com/ng/app/motobites/id6778529047",
+    },
     caseStudyUrl: null,
   },
 
@@ -66,7 +70,10 @@ const ALL_PROJECTS: ProjectItem[] = [
       "Designed Naptones: a calming sound therapy app that turns everyday noise into a personalized escape. Users can explore immersive soundscapes, mix different audio elements, and create custom sound themes tailored to help them relax, focus, or unwind.",
     caseStudyUrl: null,
     liveUrl: null,
-    hasDownloads: true,
+    downloads: {
+      appStore:
+        "https://apps.apple.com/us/app/deep-sleep-sounds-naptones/id6738381409",
+    },
   },
   {
     id: 2,
@@ -99,7 +106,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     description:
       "Designed Metal: a modern fintech platform that brings everyday money management into one seamless experience. Users can send and receive money, create virtual cards, track their spending, and save together through collaborative Money Pools, all designed to make managing money simpler, smarter, and more transparent.",
     caseStudyUrl: null,
-    liveUrl: "https://metalfintech.com",
+    liveUrl: null,
   },
   {
     id: 12,
@@ -109,7 +116,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     image: "/images/project/careerBuddy.png",
     description:
       "Designed CareerBuddy’s v3: a talent platform that helps global companies discover and connect with Africa’s top professionals. Beyond listing jobs, the experience brings Africa’s talent story to life, making it easier for companies to find exceptional people ready to thrive on the global stage.",
-    liveUrl: "https://careerbuddyhq.com",
+    liveUrl: "https://thecareerbuddy.com/",
     caseStudyUrl: null,
   },
   {
@@ -142,8 +149,10 @@ const ALL_PROJECTS: ProjectItem[] = [
     image: "/images/project/motobills.png",
     description:
       "Designed MotoBills v1.0: an all-in-one payments platform that makes everyday bills and bookings feel effortless. Users can pay utility bills, buy affordable airtime and data, and discover great deals on flights and hotels, all from one simple place.",
-    liveUrl: "https://motobills.com",
-    hasDownloads: true,
+    liveUrl: "https://www.motobills.com/",
+    downloads: {
+      appStore: "https://apps.apple.com/ng/app/motobills/id6747974149",
+    },
     caseStudyUrl: null,
   },
   {
@@ -155,7 +164,10 @@ const ALL_PROJECTS: ProjectItem[] = [
     description:
       "Designed Whisperly: a privacy-first recovery app that makes deleted messages and media easier to retrieve. By monitoring notifications and securely storing content locally, users can recover texts, photos, videos, and audio without the frustration of losing them for good.",
     liveUrl: null,
-    hasDownloads: true,
+    downloads: {
+      googlePlay:
+        "https://play.google.com/store/apps/details?id=com.recoverdeletedmessagesapp",
+    },
     caseStudyUrl: null,
   },
 ];
@@ -341,30 +353,51 @@ export default function ProjectsPage() {
                   )}
 
                   {/* Downloads Section (Apple & Play Store) */}
-                  {project.hasDownloads && (
+                  {project.downloads && (
                     <>
                       <span className="text-neutral-300 mx-2 select-none">
                         |
                       </span>
-                      <div className="inline-flex items-center gap-0.5 text-[#464646] font-medium font-rounded">
+                      <div className="inline-flex items-center gap-1 text-[#464646] font-medium font-rounded">
                         <span>Download</span>
-                        {/* Apple Icon */}
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="w-3.5 h-3.5 fill-current ml-0.5"
-                        >
-                          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.89c.64-.78 1.08-1.86.96-2.89-.93.04-2.05.62-2.71 1.4-.58.67-1.09 1.76-.95 2.8 1.04.08 2.06-.53 2.7-1.31z" />
-                        </svg>
-                        <span className="text-neutral-300 mx-0.5 select-none">
-                          |
-                        </span>
-                        {/* Play Store Triangle Icon */}
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="w-3 h-3 fill-current"
-                        >
-                          <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14.5 8.5c.67.4.67 1.37 0 1.77L4.6 21.3c-.66.5-1.6.03-1.6-.8z" />
-                        </svg>
+                        {project.downloads.appStore && (
+                          <a
+                            href={project.downloads.appStore}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Download from the App Store"
+                            className="inline-flex hover:text-black transition"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="w-3.5 h-3.5 fill-current"
+                            >
+                              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.89c.64-.78 1.08-1.86.96-2.89-.93.04-2.05.62-2.71 1.4-.58.67-1.09 1.76-.95 2.8 1.04.08 2.06-.53 2.7-1.31z" />
+                            </svg>
+                          </a>
+                        )}
+                        {project.downloads.appStore &&
+                          project.downloads.googlePlay && (
+                            <span className="text-neutral-300 select-none">
+                              |
+                            </span>
+                          )}
+                        {project.downloads.googlePlay && (
+                          <a
+                            href={project.downloads.googlePlay}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Download from Google Play"
+                            className="inline-flex hover:text-black transition"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="w-3 h-3 fill-current"
+                            >
+                              <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14.5 8.5c.67.4.67 1.37 0 1.77L4.6 21.3c-.66.5-1.6.03-1.6-.8z" />
+                            </svg>
+                          </a>
+                        )}
                       </div>
                     </>
                   )}
