@@ -310,7 +310,7 @@ export default function Home() {
                 </span>
               </a>
               <a
-                href="https://go.fliplink.me/view/D4564A81-CDF4-47F7-BA49-10B47A907B5B?utm_campaign=Drip+101&utm_content=notifications&utm_medium=MyLeadFox&utm_source=Drip&utm_term=SaaS"
+                href="https://oluwatobi-oluwafemi-cv.tiiny.site/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-normal text-neutral-900 hover:text-neutral-600 transition group cursor-pointer"
