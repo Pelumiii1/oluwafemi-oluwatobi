@@ -43,6 +43,10 @@ const ALL_PROJECTS: ProjectItem[] = [
     description:
       "Designed Excelmind: a school management platform that makes running a school feel effortless. Schools can simplify admissions, automate student records, keep parents engaged, and manage everything from one dashboard, giving administrators more time to focus on teaching and growth.",
     liveUrl: "https://excelmind.org",
+    downloads: {
+      googlePlay:
+        "https://play.google.com/store/apps/details?id=com.avancier.excelminds.excel_minds",
+    },
     caseStudyUrl: null,
   },
   {
@@ -138,7 +142,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     image: "/images/project/gated.png",
     description:
       "Designed Gated: an estate pass app designed to simplify visitor management for residential communities. it lets visitors book gate passes before they arrive. Security teams can verify and approve access in advance, making entry faster, safer, and completely hassle-free.",
-    liveUrl: "https://gatedpass.io",
+    liveUrl: null,
     caseStudyUrl: null,
   },
   {
