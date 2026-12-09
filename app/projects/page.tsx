@@ -143,7 +143,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     description:
       "Designed Gated: an estate pass app designed to simplify visitor management for residential communities. it lets visitors book gate passes before they arrive. Security teams can verify and approve access in advance, making entry faster, safer, and completely hassle-free.",
     liveUrl: null,
-    caseStudyUrl: null,
+    caseStudyUrl: "/projects/gated",
   },
   {
     id: 9,
