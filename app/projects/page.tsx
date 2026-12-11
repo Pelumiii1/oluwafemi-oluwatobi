@@ -32,7 +32,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     description:
       "Designed LifeVault: a secure digital legacy platform that makes it effortless to organize life’s most important assets. From financial and business records to digital documents and family legacies, everything finally has a trusted place.",
     liveUrl: null,
-    caseStudyUrl: null,
+    caseStudyUrl: "/projects/lifevault",
   },
   {
     id: 4,
@@ -98,7 +98,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     image: "/images/project/squeakee.png",
     description:
       "Designed Squaekee: a seamless cleaning service platform that makes booking a cleaner as easy as ordering a ride. Users select the spaces they need cleaned, provide the details, pay online, and have professional cleaners show up at their home, office, or wherever they need them.",
-    caseStudyUrl: null,
+    caseStudyUrl: "/projects/squeakee",
     liveUrl: null,
   },
   {
